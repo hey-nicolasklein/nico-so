@@ -116,10 +116,7 @@ h1 {
     margin-left: 0.11em;
     vertical-align: top;
     margin-top: 0.06em;
-    transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.star:hover {
-    transform: rotate(22.5deg);
+    position: relative;
 }
 .bio {
     margin-top: 1.55em;
@@ -1312,4 +1309,56 @@ footer a:hover,
 .more-work a:is(:hover, :focus-visible) .hello {
     background: var(--accent);
     color: var(--ink);
+}
+
+.camera-bag {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(28px, 5vw, 85px);
+    margin-top: clamp(44px, 6vw, 95px);
+}
+.camera-bag a {
+    display: grid;
+    grid-template-columns: 34% 1fr;
+    align-items: center;
+    gap: 6%;
+}
+.camera-bag img {
+    width: 100%;
+    height: auto;
+    transform: rotate(-7deg);
+    filter: drop-shadow(1px 5px 4px #29160229);
+}
+.camera-bag a + a img {
+    width: 68%;
+    justify-self: center;
+    transform: rotate(7deg);
+}
+.camera-bag h3 {
+    margin: 0 0 6px;
+    font-weight: 650;
+    font-size: clamp(20px, 1.8vw, 26px);
+}
+.camera-bag svg {
+    display: inline;
+    vertical-align: middle;
+    font-size: 0.83em;
+}
+.camera-bag p {
+    line-height: 1.35;
+    color: #65635c;
+    max-width: 35ch;
+}
+@media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+    .camera-bag img {
+        transition: transform 0.32s ease-out;
+    }
+    .camera-bag a:is(:hover, :focus-visible) img {
+        transform: translateY(-4px) rotate(0);
+    }
+}
+@media (max-width: 860px) {
+    .camera-bag {
+        grid-template-columns: 1fr;
+    }
 }

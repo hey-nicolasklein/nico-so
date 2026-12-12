@@ -74,3 +74,13 @@ Pull requests are welcome. For major changes, please open an issue first to disc
 ## License
 
 [MIT License](http://zenorocha.mit-license.org/) © Nicolas Klein
+
+## Interactive desk
+
+Select the orange asterisk beside my name to load the Three.js scene. Drag objects to move them, scroll or Shift-drag to rotate on the tabletop, and tap to inspect. In focus, swipe the book to switch volumes, tilt a print, or turn the impossible cube. Tap the record for Spotify playback, drag the needle to seek, and use the silver buttons to switch tracks. Use the grid or arrow keys to browse. Escape returns to the desk, then closes it. Matter.js handles collisions on the tabletop.
+
+The frame holds nine web-sized prints from my 100 days of art. The impossible cube uses the mesh and camera orientation from my original Blender project. The [wood texture](https://polyhaven.com/a/wood_table_001) is from Poly Haven (CC0).
+
+Each framed print has a grayscale depth map estimated offline with [Depth Anything V2 Small](https://huggingface.co/onnx-community/depth-anything-v2-small). The shader displaces a grid with the map and lights the surface in Clay mode. Day 100 includes three alternate Blender renders. Book covers come from Apple Books and TASCHEN. Use the Kindle’s side buttons to browse the three extra titles and its center button to open one. The reading order comes from [Penguin Random House](https://www.penguinrandomhouse.com/series/RRT/red-rising-series/).
+
+The two camera cutouts below Camera roll are from [Fujifilm](https://www.fujifilm-x.com/global/products/cameras/x100v/) and [DJI](https://www.dji.com/osmo-action-4). The MacBook display and keyboard textures were extracted from the supplied front-view image.

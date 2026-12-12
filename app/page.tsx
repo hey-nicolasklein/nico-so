@@ -1,3 +1,4 @@
+import DeskButton from "../components/DeskButton";
 import RecordShelf from "../components/RecordShelf";
 import photos from "../data/photos";
 import Image from "next/image";
@@ -12,19 +13,18 @@ import { getTopTracks } from "../lib/spotify";
 
 export const revalidate = 86400;
 
-async function Records() {
+async function topTracks() {
     if (
         !process.env.SPOTIFY_REFRESH_TOKEN ||
         !process.env.SPOTIFY_CLIENT_ID ||
         !process.env.SPOTIFY_CLIENT_SECRET
     )
-        return null;
-    const tracks = await getTopTracks().catch(() => []);
-    if (!tracks.length) return null;
-    return <RecordShelf tracks={tracks} />;
+        return [];
+    return getTopTracks().catch(() => []);
 }
 
-export default function Home() {
+export default async function Home() {
+    const tracks = await topTracks();
     return (
         <main id="top">
             <div className="cover wrap">
@@ -54,19 +54,7 @@ export default function Home() {
                             Nicolas
                             <br />
                             Klein
-                            <span className="star" aria-hidden="true">
-                                <svg viewBox="0 0 100 100">
-                                    {[0, 45, 90, 135].map((angle) => (
-                                        <path
-                                            key={angle}
-                                            d="M50 0V100"
-                                            transform={`rotate(${angle} 50 50)`}
-                                            stroke="currentColor"
-                                            strokeWidth="17"
-                                        />
-                                    ))}
-                                </svg>
-                            </span>
+                            <DeskButton tracks={tracks} />
                         </h1>
                         <p className="bio">
                             I work on AI at{" "}
@@ -187,9 +175,47 @@ export default function Home() {
                             </a>
                         ))}
                     </div>
+                    <div className="camera-bag" aria-label="Cameras I carry">
+                        <a href="https://nicolasklein.photography/">
+                            <Image
+                                src="/assets/desk/fuji.webp"
+                                width={336}
+                                height={185}
+                                alt="Silver Fujifilm X100V"
+                                unoptimized
+                            />
+                            <div>
+                                <h3>
+                                    Fujifilm X100V <FiArrowUpRight />
+                                </h3>
+                                <p>
+                                    For stills. One fixed lens means I have to
+                                    move my feet.
+                                </p>
+                            </div>
+                        </a>
+                        <a href="https://www.instagram.com/hey.nicolasklein/reels/">
+                            <Image
+                                src="/assets/desk/osmo.webp"
+                                width={522}
+                                height={332}
+                                alt="DJI Osmo Action 4"
+                                unoptimized
+                            />
+                            <div>
+                                <h3>
+                                    Osmo Action 4 <FiArrowUpRight />
+                                </h3>
+                                <p>
+                                    My digital time capsule. I take it to every
+                                    spot and save the footage for someday.
+                                </p>
+                            </div>
+                        </a>
+                    </div>
                 </section>
                 <Collection />
-                <Records />
+                {tracks.length > 0 && <RecordShelf tracks={tracks} />}
             </div>
             <footer>
                 <div className="wrap">
