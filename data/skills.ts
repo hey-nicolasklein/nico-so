@@ -1,7 +1,7 @@
 import { Skill } from "../interfaces/content";
 
 /**
- * Skills rendered in the orbiting "Skills" section.
+ * Skills rendered in the "About me" section.
  *
  * `iconName` refers to a react-icons component (Simple Icons `Si*` or
  * Font Awesome `Fa*`). Ordered by the `order` field.
@@ -30,7 +30,7 @@ const skills: Skill[] = [
     },
     {
         id: 4,
-        title: "NextJS",
+        title: "Next.js",
         iconName: "SiNextdotjs",
         category: "frontend",
         order: 3,

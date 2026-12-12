@@ -25,17 +25,33 @@ export interface Skill {
     order: number;
 }
 
-export interface PortfolioItem {
-    id: number;
-    title: string;
-    subtitle?: string;
-    /** Path to the image in `/public`, e.g. `/assets/Day91.png` */
+export interface PhotoFrame {
     imageUrl: string;
-    imageAlt?: string;
-    externalLink?: string;
-    createdWith?: string;
-    type: "Artwork" | "Music" | "Movie" | "Other";
-    order: number;
+    imageAlt: string;
+    label: string;
+    landscape?: boolean;
+}
+
+export interface PortfolioItem extends PhotoFrame {
+    title: string;
+    subtitle: string;
+    note: string;
+    additionalFrames?: PhotoFrame[];
+    externalLink: string;
+    category: "Ergosign" | "Art" | "Photography" | "Favorites" | "Portrait";
+    format:
+        | "instant"
+        | "frame"
+        | "pass"
+        | "film"
+        | "record"
+        | "poster"
+        | "book"
+        | "journal"
+        | "sketch";
+    date?: string;
+    byline?: string;
+    projectUrl?: string;
 }
 
 export interface SocialLink {

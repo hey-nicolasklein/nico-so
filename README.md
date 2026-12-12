@@ -13,7 +13,7 @@
 -   **Styling:** [Tailwind CSS](https://tailwindcss.com/)
 -   **Back-end:** [Next.js](https://nextjs.org/)
 -   **Front-end:** [React](https://reactjs.org/)
--   **Animation:** [ReactSpring](https://react-spring.dev/) + [FramerMotion](https://www.framer.com/docs/animation/)
+-   **Animation:** [FramerMotion](https://www.framer.com/docs/animation/)
 -   **Deployment:** [Vercel](https://vercel.com/)
 
 ## Running locally
@@ -36,7 +36,7 @@ cd nico-so
 npm install
 ```
 
-4. Set up environment variables:
+4. Optionally set up Spotify environment variables:
 
 ```sh
 cp .env.example .env
@@ -46,7 +46,7 @@ The site content itself is static (see [Content](#content) below), so the only
 environment variables are for the live Spotify "Music I love" row. See the
 [Spotify docs](https://developer.spotify.com/documentation/web-api/concepts/authorization)
 for how to obtain a `client_id`, `client_secret` and `refresh_token`. Without
-them the app still builds; the music row is simply empty.
+them the app still builds; the music section is hidden.
 
 5. Run locally:
 
@@ -54,62 +54,18 @@ them the app still builds; the music row is simply empty.
 npm run dev
 ```
 
-The basic file structure for the project is organized in the following way:
-
-```
-.
-|-- components
-|-- data
-|-- hooks
-|-- interfaces
-|-- lib
-|-- pages
-|-- public
-```
-
-### [components](https://github.com/hey-nicolasklein/nico-so/tree/master/components)
-
-This folder contains reusable React components.
-
-### [data](https://github.com/hey-nicolasklein/nico-so/tree/master/data)
-
-This folder contains the site content as static, version-controlled files
-(portfolio items, skills, CV entries, social links). See [Content](#content).
-
-### [hooks](https://github.com/hey-nicolasklein/nico-so/tree/master/hooks)
-
-This folder contains custom hooks.
-
-### [interfaces](https://github.com/hey-nicolasklein/nico-so/tree/master/interfaces)
-
-This folder contains the TypeScript types for the site content and the Spotify API.
-
-### [lib](https://github.com/hey-nicolasklein/nico-so/tree/master/lib)
-
-This folder containts the logic for fetching data from spotify.
-
-### [pages](https://github.com/zenorocha/zenorocha.com/tree/master/pages)
-
-This folder containts the main pages of the site.
-
-### [public](https://github.com/zenorocha/zenorocha.com/tree/master/public)
-
-This folder contains the any images or graphics used on the site.
-
 ## Content
 
-The site is **git-first**: all content lives in the repository, with no external
-CMS. To update the page, edit the relevant file and commit.
+The homepage uses the Next.js App Router. The Spotify endpoints remain under
+`pages/api`. Edit the files in `data` to update the site.
 
--   `data/portfolio.ts` — the "Things I love" cabinet of curiosities
--   `data/skills.ts` — the orbiting skills
--   `data/cv.ts` — experience and education entries
--   `data/socialLinks.ts` — hero social links
--   `interfaces/content.ts` — the types backing the above
+- `photos.ts` lists the Instagram posts in the camera roll. Place the cover
+  images in `public/assets/instagram/<post-code>.jpg` and mark one as the portrait.
+  This is a local snapshot, so no Instagram account or API key is needed.
+- `portfolio.ts` controls the stack order, visual formats and gallery filters. The Ergosign and BigData-Insider entries link to their original publications. The two film prints come from [Nicolas Klein Photography](https://nicolasklein.photography/).
+- `cv.ts`, `skills.ts` and `socialLinks.ts` supply the bio and footer.
 
-Images referenced by the content live in `public/assets` and are served from
-`/assets/...`. The Spotify "Music I love" row is the one exception — it is
-fetched live at build time (see [Running locally](#running-locally)).
+The homepage refreshes the Spotify selection at most once per day on request.
 
 ## Contributing
 

@@ -7,23 +7,23 @@ import { CvEntry } from "../interfaces/content";
 const cvEntries: CvEntry[] = [
     {
         id: 1,
-        title: "UX Engineer @ Ergosign",
+        title: "Ergosign",
         category: "experience",
         timeFrom: "2021",
         timeTo: "now",
         description:
-            "As a UX Engineer I work side by side with UX Designers creating tailormade solutions. Lately AI has been a big part of my work, particulary retrieval-augmented generation pipelines (RAG). Technologies utilized include Langchain, Nuxt, Gitlab-CI, Figma and OpenAI.",
+            "I moved from UX engineering to my current role as Technology Manager AI & Data. My work includes connecting language models to document search and evaluating the answers they give.",
         link: "https://www.ergosign.de/de/",
         order: 1,
     },
     {
         id: 2,
-        title: "Master Thesis @ Ergosign",
+        title: "Master’s thesis @ Ergosign",
         category: "experience",
         timeFrom: "2020",
         timeTo: "2021",
         description:
-            "Master Thesis in industry with focus on Flutter front-end development, real-time synchronization and user experience research. Technologies utilized included Flutter, Bloc, Bloc-Hydrated, Appwrite and Gitlab-CI.",
+            "For my master’s thesis, I studied how people use a Flutter app that keeps data in sync in real time.",
         link: "https://www.ergosign.de/de/",
         order: 2,
     },
@@ -34,7 +34,7 @@ const cvEntries: CvEntry[] = [
         timeFrom: "2020",
         timeTo: "2022",
         description:
-            "Consolidation of the knowledge gained in the Bachelor's degree. Topics such as machine learning, software development processes and data warehouses are covered.",
+            "At htw saar, I studied machine learning, software development processes and data warehouses.",
         link: "https://www.htwsaar.de/studieren/studiengaenge/ingenieurwissenschaften/master/praktische-informatik-msc",
         order: 1,
     },
@@ -45,7 +45,7 @@ const cvEntries: CvEntry[] = [
         timeFrom: "2019",
         timeTo: "2020",
         description:
-            "Practically oriented study of computer science with a strong focus on application development. During my studies I gained an understanding of software architectures, web development and machine learning.",
+            "I focused on building applications, from software architecture to web development and machine learning.",
         link: "https://www.htwsaar.de/studieren/studiengaenge/ingenieurwissenschaften/bachelor/praktische-informatik-bsc",
         order: 2,
     },

@@ -10,7 +10,7 @@ const RECENT_TRACKS_ENTPOINT =
     "https://api.spotify.com/v1/me/player/recently-played";
 
 const idAndSecretBase64 = Buffer.from(`${CLIENT_ID}:${CLIENT_SECRET}`).toString(
-    "base64"
+    "base64",
 );
 
 /**
@@ -23,13 +23,9 @@ interface RefreshResponse {
     scope: string;
 }
 
-/**
- * Converts the current millies to the format hh:mm
- */
 const getDuration = (ms: number): string => {
-    const minutes = Math.floor(ms / 60000);
-    const seconds = ((ms % 60000) / 1000).toFixed(0);
-    return `${minutes}:${seconds.length === 1 ? "0" : ""}${seconds}`;
+    const seconds = Math.floor(ms / 1000);
+    return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 };
 
 /**
@@ -37,8 +33,12 @@ const getDuration = (ms: number): string => {
  * as defined in the spotify developer docs.
  */
 const getAccessToken = async (): Promise<RefreshResponse> => {
+    if (!CLIENT_ID || !CLIENT_SECRET || !REFRESH_TOKEN) {
+        throw new Error("Missing Spotify credentials");
+    }
     const response: Response = await fetch(REFRESH_ENDPOINT, {
         method: "POST",
+        signal: AbortSignal.timeout(5000),
         headers: {
             Authorization: `Basic ${idAndSecretBase64}`,
             "Content-Type": "application/x-www-form-urlencoded",
@@ -49,9 +49,9 @@ const getAccessToken = async (): Promise<RefreshResponse> => {
         }).toString(),
     });
 
-    let body: RefreshResponse = await response.json();
-
-    return body;
+    if (!response.ok)
+        throw new Error(`Spotify authentication failed (${response.status})`);
+    return response.json();
 };
 
 /**
@@ -65,7 +65,7 @@ export const getRecentTracks = async (): Promise<ITrack[]> => {
 
     const { items } = await fetch(
         `${RECENT_TRACKS_ENTPOINT}?${new URLSearchParams({ limit: "10" })}`,
-        { headers: { Authorization: `Bearer ${access_token}` } }
+        { headers: { Authorization: `Bearer ${access_token}` } },
     ).then((res) => res.json());
 
     const tracks: ITrack[] = items.map((track: any) => {
@@ -79,7 +79,7 @@ export const getRecentTracks = async (): Promise<ITrack[]> => {
                 }) => ({
                     name: artist.name,
                     url: artist.external_urls.spotify,
-                })
+                }),
             ),
             url: song.external_urls.spotify,
             cover: song.album.images[0].url,
@@ -108,10 +108,11 @@ export const getTopTracks = async (): Promise<ITrack[]> => {
             limit: "10",
         })}`,
         {
+            signal: AbortSignal.timeout(5000),
             headers: {
                 Authorization: `Bearer ${access_token}`,
             },
-        }
+        },
     ).then((res) => res.json());
 
     const tracks = items.slice(0, 10).map((track: any) => ({
@@ -119,7 +120,7 @@ export const getTopTracks = async (): Promise<ITrack[]> => {
             (artist: { name: string; external_urls: { spotify: string } }) => ({
                 name: artist.name,
                 url: artist.external_urls.spotify,
-            })
+            }),
         ),
         url: track.external_urls.spotify,
         cover: track.album.images[0].url,

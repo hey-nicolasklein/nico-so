@@ -63,6 +63,14 @@ const socialLinks: SocialLink[] = [
         order: 7,
         visible: true,
     },
+    {
+        id: 8,
+        platform: "Photography",
+        iconName: "BsCamera",
+        url: "https://nicolasklein.photography/",
+        order: 8,
+        visible: true,
+    },
 ];
 
 export default socialLinks;
