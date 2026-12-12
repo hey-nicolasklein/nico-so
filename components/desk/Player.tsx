@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { FiSkipBack, FiSkipForward, FiPlay, FiPause } from "react-icons/fi";
 import type ITrack from "../../interfaces/ITrack";
@@ -54,6 +55,9 @@ export default function Player({
     const [status, setStatus] = useState<"loading" | "ready" | "fallback">(
         "loading",
     );
+    const [fallbackLoaded, setFallbackLoaded] = useState(false);
+    const loading =
+        status === "loading" || (status === "fallback" && !fallbackLoaded);
     const [playing, setPlaying] = useState(false);
     const [hint, setHint] = useState("");
     const id = song.url.split("/").pop();
@@ -141,20 +145,19 @@ export default function Player({
         <div className="desk-player">
             {!broken && (
                 <p>
-                    {status === "loading"
-                        ? "Connecting to Spotify…"
-                        : status === "fallback"
-                          ? "Use Spotify below to listen."
-                          : hint ||
-                            "Tap the record to play or pause. Drag the needle to seek."}
+                    {status === "fallback"
+                        ? "Use Spotify below to listen."
+                        : hint ||
+                          "Tap the record to play or pause. Drag the needle to seek."}
                 </p>
             )}
             <div className="flex items-center gap-1">
                 <button aria-label="Previous track" onClick={() => change(-1)}>
                     <FiSkipBack />
                 </button>
-                {status === "ready" && (
+                {status !== "fallback" && (
                     <button
+                        disabled={loading}
                         aria-label={playing ? "Pause record" : "Play record"}
                         onClick={() => actionRef.current?.("toggle")}
                     >
@@ -168,17 +171,43 @@ export default function Player({
                     {song.title} · {song.artists[0]?.name}
                 </span>
             </div>
-            {status === "fallback" ? (
-                <iframe
-                    title="Spotify track"
-                    src={`https://open.spotify.com/embed/track/${id}?theme=0`}
-                    height="80"
-                    width="100%"
-                    allow="autoplay; encrypted-media; fullscreen"
-                />
-            ) : (
-                <div ref={mount} style={{ minHeight: 80 }} />
-            )}
+            <div className="spotify-slot">
+                {status === "fallback" ? (
+                    <iframe
+                        onLoad={() => setFallbackLoaded(true)}
+                        title="Spotify track"
+                        src={`https://open.spotify.com/embed/track/${id}?theme=0`}
+                        height="80"
+                        width="100%"
+                        allow="autoplay; encrypted-media; fullscreen"
+                    />
+                ) : (
+                    <div ref={mount} />
+                )}
+                {loading && (
+                    <div className="spotify-stub" role="status">
+                        <Image
+                            src={song.cover}
+                            unoptimized
+                            alt=""
+                            width={64}
+                            height={64}
+                        />
+                        <div className="min-w-0">
+                            <div className="truncate font-bold">
+                                {song.title}
+                            </div>
+                            <div className="truncate text-sm opacity-75">
+                                {song.artists.map((a) => a.name).join(", ")}
+                            </div>
+                            <div className="text-xs opacity-75">
+                                Loading Spotify…
+                            </div>
+                        </div>
+                        <span aria-hidden="true" />
+                    </div>
+                )}
+            </div>
         </div>
     );
 }
