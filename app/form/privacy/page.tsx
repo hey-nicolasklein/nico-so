@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 const contactEmail = "hey@nico.so";
 const mail = <a href={`mailto:${contactEmail}`}>{contactEmail}</a>;
-const openMeteo = <a href="https://open-meteo.com/en/terms">Open-Meteo</a>;
+const brightSky = <a href="https://brightsky.dev/">Bright Sky</a>;
 const supervisoryAuthority = (
     <a href="https://www.datenschutz.saarland.de">datenschutz.saarland.de</a>
 );
@@ -90,12 +90,14 @@ const policy: MultilingualPolicyContent = {
                             "Solange wir RevenueCat nutzen. Auf Wunsch veranlassen wir die Löschung früher.",
                     },
                     {
-                        recipient: "Open-Meteo",
-                        data: "Ortssuchen, auf zwei Nachkommastellen gerundete Koordinaten, deine IP-Adresse. Nur wenn du Wetter nutzt.",
-                        purpose: "Ortssuche und Wettervorhersage für Looks",
+                        recipient: "Bright Sky",
+                        data: "Auf zwei Nachkommastellen (etwa 1 km) gerundete Koordinaten, deine IP-Adresse. Nur wenn du das Wetter einschaltest.",
+                        purpose:
+                            "Wettervorhersage für Looks (Daten des Deutschen Wetterdienstes)",
                         location:
-                            "Schweiz (OpenMeteo GmbH), in eigener Verantwortung",
-                        retention: "Laut Open-Meteo Server-Logs 90 Tage",
+                            "Deutschland (Jakob de Maeyer, Münster, gehostet bei Hetzner)",
+                        retention:
+                            "Laut Bright Sky werden Zeitpunkt, Anfrage und Status protokolliert. Eine Frist nennt Bright Sky nicht.",
                     },
                     {
                         recipient: "Tailscale",
@@ -293,25 +295,33 @@ const policy: MultilingualPolicyContent = {
                     content: (
                         <>
                             <p>
-                                Das Wetter ist optional. Für die Ortssuche und
-                                Wettervorhersage verbindet sich die App direkt
-                                mit {openMeteo} (OpenMeteo GmbH, Schweiz), das
-                                die Daten in eigener Verantwortung verarbeitet.
-                                Der Dienst erhält Suchanfragen nach Ortsnamen,
-                                die Koordinaten für die Vorhersage und deine
-                                IP-Adresse. Laut Open-Meteo werden die
-                                Server-Logs nach 90 Tagen gelöscht. Die Suche
-                                nach deutschen Postleitzahlen läuft auf dem
-                                Gerät. Einen manuell gewählten Ort merkt sich
-                                die App, bis du ihn änderst oder entfernst.
+                                Das Wetter ist optional. Wenn du es einschaltest
+                                und den Standortzugriff erlaubst, fragt FORM
+                                deinen ungefähren Standort ab und rundet die
+                                Koordinaten vor der Übermittlung auf zwei
+                                Nachkommastellen, etwa einen Kilometer.
                             </p>
                             <p>
-                                Wenn du den aktuellen Standort auswählst und den
-                                Zugriff erlaubst, fragt FORM deinen ungefähren
-                                Standort einmal für diesen Look ab und rundet
-                                die Koordinaten vor der Übermittlung auf zwei
-                                Nachkommastellen. FORM speichert den
-                                Gerätestandort nicht dauerhaft. Du kannst Looks
+                                Für die Vorhersage verbindet sich die App direkt
+                                mit {brightSky}, betrieben von Jakob de Maeyer
+                                in Münster und gehostet bei Hetzner in
+                                Deutschland. Bright Sky stellt Daten des
+                                Deutschen Wetterdienstes (DWD, CC BY 4.0) bereit
+                                und erhält die gerundeten Koordinaten und deine
+                                IP-Adresse. Laut Bright Sky werden Zeitpunkt,
+                                Anfrage und Status protokolliert. Unser Server
+                                ist daran nicht beteiligt. Nach Orten oder
+                                Postleitzahlen sucht FORM nicht, Ortsnamen gehen
+                                nirgendwohin.
+                            </p>
+                            <p>
+                                FORM speichert deinen Standort nicht. Auf dem
+                                Gerät merkt sich die App nur, dass du das Wetter
+                                eingeschaltet hast, und fragt den Standort beim
+                                nächsten Mal neu ab, solange der Zugriff erlaubt
+                                ist. Du kannst das Wetter in der App
+                                ausschalten, den Zugriff in den
+                                Systemeinstellungen widerrufen und Looks
                                 jederzeit ohne Wetter erstellen.
                             </p>
                         </>
@@ -342,7 +352,7 @@ const policy: MultilingualPolicyContent = {
                             name: "Standort (ungefähr)",
                             scope: "Optional",
                             description:
-                                "Für die Wettervorhersage an deinem Ort. Ohne diese Berechtigung wählst du den Ort von Hand oder lässt das Wetter weg.",
+                                "Für die Wettervorhersage an deinem Ort, nur wenn du das Wetter einschaltest. Ohne diese Berechtigung erstellst du Looks ohne Wetter.",
                         },
                     ],
                 },
@@ -493,13 +503,14 @@ const policy: MultilingualPolicyContent = {
                             "As long as we use RevenueCat. On request we have it deleted earlier.",
                     },
                     {
-                        recipient: "Open-Meteo",
-                        data: "Place searches, coordinates rounded to two decimal places, your IP address. Only if you use weather.",
-                        purpose: "Place search and weather forecast for looks",
+                        recipient: "Bright Sky",
+                        data: "Coordinates rounded to two decimal places (about 1 km), your IP address. Only if you turn weather on.",
+                        purpose:
+                            "Weather forecast for looks (data from Germany's national weather service, DWD)",
                         location:
-                            "Switzerland (OpenMeteo GmbH), as an independent controller",
+                            "Germany (Jakob de Maeyer, Münster, hosted at Hetzner)",
                         retention:
-                            "According to Open-Meteo, server logs for 90 days",
+                            "According to Bright Sky, time, request and status are logged. Bright Sky states no retention period.",
                     },
                     {
                         recipient: "Tailscale",
@@ -687,24 +698,31 @@ const policy: MultilingualPolicyContent = {
                     content: (
                         <>
                             <p>
-                                Weather is optional. For place searches and
-                                forecasts the app connects directly to{" "}
-                                {openMeteo} (OpenMeteo GmbH, Switzerland), which
-                                processes the data as an independent controller.
-                                The service receives place name searches,
-                                forecast coordinates and your IP address.
-                                According to Open-Meteo, its server logs are
-                                deleted after 90 days. German postcode searches
-                                run on the device. The app remembers a manually
-                                chosen place until you change or remove it.
+                                Weather is optional. If you turn it on and grant
+                                location access, FORM checks your approximate
+                                location and rounds the coordinates to two
+                                decimal places, about a kilometre, before
+                                sending them.
                             </p>
                             <p>
-                                If you select your current location and grant
-                                permission, FORM checks your approximate
-                                location once for this look and rounds the
-                                coordinates to two decimal places before sending
-                                them. FORM does not retain your device location.
-                                You can create looks without weather at any
+                                For the forecast the app connects directly to{" "}
+                                {brightSky}, run by Jakob de Maeyer in Münster
+                                and hosted at Hetzner in Germany. Bright Sky
+                                serves data from Germany&apos;s national weather
+                                service (DWD, CC BY 4.0) and receives the
+                                rounded coordinates and your IP address.
+                                According to Bright Sky, time, request and
+                                status are logged. Our server is not involved.
+                                FORM has no place or postcode search, so no
+                                place names are sent anywhere.
+                            </p>
+                            <p>
+                                FORM does not store your location. On your
+                                device the app only remembers that you turned
+                                weather on, and checks your location again next
+                                time as long as access is granted. You can turn
+                                weather off in the app, revoke access in system
+                                settings and create looks without weather at any
                                 time.
                             </p>
                         </>
@@ -735,7 +753,7 @@ const policy: MultilingualPolicyContent = {
                             name: "Location (approximate)",
                             scope: "Optional",
                             description:
-                                "For the forecast where you are. Without it, you pick the place by hand or leave the weather out.",
+                                "For the forecast where you are, only if you turn weather on. Without it, you create looks without weather.",
                         },
                     ],
                 },
