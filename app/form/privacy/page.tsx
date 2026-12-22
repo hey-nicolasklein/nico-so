@@ -100,7 +100,7 @@ const policy: MultilingualPolicyContent = {
                             "Laut Bright Sky werden Zeitpunkt, Anfrage und Status protokolliert. Eine Frist nennt Bright Sky nicht.",
                     },
                     {
-                        recipient: "Tailscale",
+                        recipient: "Tailscale Funnel",
                         data: "Verbindungsdaten wie deine IP-Adresse, keine Inhalte",
                         purpose: "Verbindung zwischen App und unserem Server",
                         location:
@@ -211,12 +211,12 @@ const policy: MultilingualPolicyContent = {
                     content: (
                         <p>
                             Unser Server steht beim Betreiber in Deutschland.
-                            Die App erreicht ihn über Tailscale (Tailscale
-                            Inc.), das Daten in Kanada, Deutschland, den USA und
-                            Großbritannien verarbeitet und sich dabei auf
-                            EU-Standardvertragsklauseln stützt. Die Verbindung
-                            ist verschlüsselt und wird erst auf unserem Server
-                            entschlüsselt. Tailscale sieht dabei
+                            Die App erreicht ihn über Tailscale Funnel
+                            (Tailscale Inc.), das Daten in Kanada, Deutschland,
+                            den USA und Großbritannien verarbeitet und sich
+                            dabei auf EU-Standardvertragsklauseln stützt. Die
+                            Verbindung ist verschlüsselt und wird erst auf
+                            unserem Server entschlüsselt. Tailscale sieht dabei
                             Verbindungsdaten wie deine IP-Adresse, nicht aber
                             die Inhalte.
                         </p>
@@ -513,7 +513,7 @@ const policy: MultilingualPolicyContent = {
                             "According to Bright Sky, time, request and status are logged. Bright Sky states no retention period.",
                     },
                     {
-                        recipient: "Tailscale",
+                        recipient: "Tailscale Funnel",
                         data: "Connection data such as your IP address, no content",
                         purpose: "Connection between the app and our server",
                         location:
@@ -619,13 +619,13 @@ const policy: MultilingualPolicyContent = {
                     content: (
                         <p>
                             Our server is run by the operator in Germany. The
-                            app reaches it through Tailscale (Tailscale Inc.),
-                            which processes data in Canada, Germany, the USA and
-                            the United Kingdom and relies on the EU Standard
-                            Contractual Clauses. The connection is encrypted and
-                            only decrypted on our server. Tailscale sees
-                            connection data such as your IP address but not your
-                            content.
+                            app reaches it through Tailscale Funnel (Tailscale
+                            Inc.), which processes data in Canada, Germany, the
+                            USA and the United Kingdom and relies on the EU
+                            Standard Contractual Clauses. The connection is
+                            encrypted and only decrypted on our server.
+                            Tailscale sees connection data such as your IP
+                            address but not your content.
                         </p>
                     ),
                 },
