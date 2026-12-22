@@ -43,8 +43,8 @@ const policy: MultilingualPolicyContent = {
                 intro: (
                     <p>
                         Die Tabelle zeigt jede Stelle, die personenbezogene
-                        Daten aus FORM erhält. Details stehen in den
-                        Abschnitten darunter.
+                        Daten aus FORM erhält. Details stehen in den Abschnitten
+                        darunter.
                     </p>
                 ),
                 columns: {
@@ -58,23 +58,20 @@ const policy: MultilingualPolicyContent = {
                     {
                         recipient: "Unser Server",
                         data: "Konto (E-Mail, Apple-Kennung), Sitzungen, Credit-Verlauf, Kosten als Zahlen. Für eine Erzeugung kurz die Fotos und Angaben dazu. IP-Adresse bei der Anmeldung.",
-                        purpose: "Konto und Credits führen, Erzeugungen an OpenAI und TypeSafe weiterreichen, Missbrauch verhindern",
+                        purpose:
+                            "Konto und Credits führen, Erzeugungen an OpenAI weiterreichen, Missbrauch verhindern",
                         location: "Deutschland, eigener Server des Betreibers",
-                        retention: "Konto, Credit-Verlauf und Kosten bis zur Kontolöschung. Sitzungen gelten 30 Tage und werden bei Abmeldung gelöscht. Fotos höchstens 5 Minuten im Arbeitsspeicher, IP-Adresse 1 Minute. Sicherungskopien einige Tage. Ältere Fotos siehe „Speicherdauer und Löschen“.",
+                        retention:
+                            "Konto, Credit-Verlauf und Kosten bis zur Kontolöschung. Sitzungen gelten 30 Tage und werden bei Abmeldung gelöscht. Fotos höchstens 5 Minuten im Arbeitsspeicher, IP-Adresse 1 Minute. Sicherungskopien einige Tage. Ältere Fotos siehe „Speicherdauer und Löschen“.",
                     },
                     {
                         recipient: "OpenAI",
-                        data: "Fotos von Kleidungsstücken, bei der Anprobe ein Foto von dir, Name, Kategorie, Farben und Eigenschaften deiner Teile",
-                        purpose: "Kleidung erkennen und einordnen, Looks vorschlagen, Katalogbilder, Looks und Anproben erzeugen",
+                        data: "Fotos von Kleidungsstücken, bei der Anprobe ein Foto von dir. Als Text: Name, Kategorie, Farben, Wärme, Art und Formalität deiner Teile, der gewählte Anlass, die Namen deiner Sammlungen mit den darin gemerkten Looks.",
+                        purpose:
+                            "Kleidung erkennen und einordnen, Look-Vorschläge zusammenstellen und nach Anlass und Geschmack ordnen, Katalogbilder, Looks und Anproben erzeugen",
                         location: "USA (OpenAI, L.L.C.)",
-                        retention: "Laut OpenAI bis zu 30 Tage zur Missbrauchserkennung, kein Training",
-                    },
-                    {
-                        recipient: "TypeSafe",
-                        data: "Name, Kategorie, Farben, Wärme, Art und Formalität deiner Teile, der gewählte Anlass, gemerkte Looks mit den Namen deiner Sammlungen. Keine Fotos, keine E-Mail, keine Konto-ID.",
-                        purpose: "Look-Vorschläge nach Stimmigkeit, Anlass und deinem Geschmack ordnen",
-                        location: "USA (TypeSafe AI, Inc.)",
-                        retention: "Keine feste Frist von TypeSafe genannt. Laut TypeSafe kein Training.",
+                        retention:
+                            "Laut OpenAI bis zu 30 Tage zur Missbrauchserkennung, kein Training",
                     },
                     {
                         recipient: "Apple",
@@ -86,22 +83,26 @@ const policy: MultilingualPolicyContent = {
                     {
                         recipient: "RevenueCat",
                         data: "Deine FORM-Konto-ID (zufällige Kennung), Daten deiner Käufe wie Produkt, Zeitpunkt, Preis und Transaktionskennung",
-                        purpose: "Käufe verwalten und uns melden, damit wir Credits gutschreiben",
+                        purpose:
+                            "Käufe verwalten und uns melden, damit wir Credits gutschreiben",
                         location: "USA (RevenueCat, Inc., Amazon Web Services)",
-                        retention: "Solange wir RevenueCat nutzen. Auf Wunsch veranlassen wir die Löschung früher.",
+                        retention:
+                            "Solange wir RevenueCat nutzen. Auf Wunsch veranlassen wir die Löschung früher.",
                     },
                     {
                         recipient: "Open-Meteo",
                         data: "Ortssuchen, auf zwei Nachkommastellen gerundete Koordinaten, deine IP-Adresse. Nur wenn du Wetter nutzt.",
                         purpose: "Ortssuche und Wettervorhersage für Looks",
-                        location: "Schweiz (OpenMeteo GmbH), in eigener Verantwortung",
+                        location:
+                            "Schweiz (OpenMeteo GmbH), in eigener Verantwortung",
                         retention: "Laut Open-Meteo Server-Logs 90 Tage",
                     },
                     {
                         recipient: "Tailscale",
                         data: "Verbindungsdaten wie deine IP-Adresse, keine Inhalte",
                         purpose: "Verbindung zwischen App und unserem Server",
-                        location: "Kanada, Deutschland, USA, Großbritannien (Tailscale Inc.)",
+                        location:
+                            "Kanada, Deutschland, USA, Großbritannien (Tailscale Inc.)",
                         retention: "Keine feste Frist von Tailscale genannt",
                     },
                 ],
@@ -143,8 +144,8 @@ const policy: MultilingualPolicyContent = {
                         <>
                             <p>
                                 Wenn du Kleidungsstücke erkennen, ein
-                                Katalogbild erzeugen oder Looks vorschlagen
-                                und erzeugen lässt, schickt die App die dafür
+                                Katalogbild erzeugen oder Looks vorschlagen und
+                                erzeugen lässt, schickt die App die dafür
                                 nötigen Fotos und Angaben an unseren Server.
                                 Dazu gehören etwa das Foto eines
                                 Kleidungsstücks, Name, Kategorie und Farben
@@ -152,12 +153,10 @@ const policy: MultilingualPolicyContent = {
                                 dir.
                             </p>
                             <p>
-                                Der Server reicht diese Daten an OpenAI weiter,
-                                für das Ordnen von Look-Vorschlägen nur die
-                                Textangaben an TypeSafe, und gibt das Ergebnis
-                                an die App zurück.
-                                Hochgeladene Fotos und Ergebnisse hält er nur
-                                im Arbeitsspeicher und speichert sie nicht
+                                Der Server reicht diese Daten an OpenAI weiter
+                                und gibt das Ergebnis an die App zurück.
+                                Hochgeladene Fotos und Ergebnisse hält er nur im
+                                Arbeitsspeicher und speichert sie nicht
                                 dauerhaft. Spätestens fünf Minuten nach
                                 Abschluss einer Erzeugung sind sie dort
                                 gelöscht.
@@ -170,18 +169,18 @@ const policy: MultilingualPolicyContent = {
                     content: (
                         <ul>
                             <li>
-                                <strong>Konto:</strong> deine E-Mail-Adresse
-                                und die Kennung, die Apple bei „Mit Apple
-                                anmelden“ übermittelt. Konten mit E-Mail und
-                                Passwort legen wir nur selbst an, etwa für die
+                                <strong>Konto:</strong> deine E-Mail-Adresse und
+                                die Kennung, die Apple bei „Mit Apple anmelden“
+                                übermittelt. Konten mit E-Mail und Passwort
+                                legen wir nur selbst an, etwa für die
                                 App-Prüfung durch Apple. Von deren Passwort
                                 speichern wir nur einen sicheren Hash.
                             </li>
                             <li>
                                 <strong>Sitzungen:</strong> ein Hash deines
                                 Anmeldeschlüssels und sein Ablaufdatum. Eine
-                                Sitzung gilt 30 Tage. Sie wird gelöscht, wenn
-                                du dich abmeldest oder dein Konto löschst.
+                                Sitzung gilt 30 Tage. Sie wird gelöscht, wenn du
+                                dich abmeldest oder dein Konto löschst.
                             </li>
                             <li>
                                 <strong>Credits:</strong> jede Buchung mit
@@ -192,15 +191,15 @@ const policy: MultilingualPolicyContent = {
                             </li>
                             <li>
                                 <strong>Kosten:</strong> pro Erzeugung die Art
-                                (zum Beispiel Katalogbild oder Look), die
-                                Kosten bei OpenAI als Zahl und der Zeitpunkt.
-                                Keine Fotos, keine Texte.
+                                (zum Beispiel Katalogbild oder Look), die Kosten
+                                bei OpenAI als Zahl und der Zeitpunkt. Keine
+                                Fotos, keine Texte.
                             </li>
                             <li>
                                 <strong>Schutz vor Missbrauch:</strong> die
-                                IP-Adresse von Anmeldeversuchen, für eine
-                                Minute im Arbeitsspeicher. Sie landet nicht in
-                                der Datenbank.
+                                IP-Adresse von Anmeldeversuchen, für eine Minute
+                                im Arbeitsspeicher. Sie landet nicht in der
+                                Datenbank.
                             </li>
                         </ul>
                     ),
@@ -211,11 +210,10 @@ const policy: MultilingualPolicyContent = {
                         <p>
                             Unser Server steht beim Betreiber in Deutschland.
                             Die App erreicht ihn über Tailscale (Tailscale
-                            Inc.), das Daten in Kanada, Deutschland, den USA
-                            und Großbritannien verarbeitet und sich dabei auf
+                            Inc.), das Daten in Kanada, Deutschland, den USA und
+                            Großbritannien verarbeitet und sich dabei auf
                             EU-Standardvertragsklauseln stützt. Die Verbindung
-                            ist
-                            verschlüsselt und wird erst auf unserem Server
+                            ist verschlüsselt und wird erst auf unserem Server
                             entschlüsselt. Tailscale sieht dabei
                             Verbindungsdaten wie deine IP-Adresse, nicht aber
                             die Inhalte.
@@ -225,41 +223,32 @@ const policy: MultilingualPolicyContent = {
                 {
                     heading: "OpenAI",
                     content: (
-                        <p>
-                            Um Kleidungsstücke auf deinen Fotos zu erkennen,
-                            ihre Eigenschaften einzuordnen, Looks
-                            vorzuschlagen und Katalogbilder, Looks und
-                            Anproben zu erzeugen, schickt unser Server die
-                            dafür nötigen Fotos und Angaben an die API von
-                            OpenAI (OpenAI, L.L.C., USA). OpenAI verarbeitet
-                            sie in unserem Auftrag auf Grundlage seiner
-                            Auftragsverarbeitungsbedingungen mit
-                            EU-Standardvertragsklauseln. Nach eigenen Angaben
-                            nutzt OpenAI über die API übermittelte Daten nicht
-                            zum Training und speichert sie bis zu 30 Tage zur
-                            Missbrauchserkennung.
-                        </p>
-                    ),
-                },
-                {
-                    heading: "TypeSafe",
-                    content: (
                         <>
                             <p>
-                                Um Look-Vorschläge zu ordnen, schickt unser
-                                Server Textangaben an die API von TypeSafe
-                                (TypeSafe AI, Inc., USA): Name, Kategorie,
-                                Farben, Wärme, Art und Formalität deiner Teile,
-                                den gewählten Anlass und, damit Vorschläge zu
-                                deinem Geschmack passen, gemerkte Looks mit den
-                                Namen deiner Sammlungen. Fotos, deine
-                                E-Mail-Adresse und deine Konto-ID gehen nicht
-                                an TypeSafe.
+                                OpenAI ist der einzige KI-Anbieter, den FORM
+                                nutzt. Um Kleidungsstücke auf deinen Fotos zu
+                                erkennen und einzuordnen und um Katalogbilder,
+                                Looks und Anproben zu erzeugen, schickt unser
+                                Server die dafür nötigen Fotos und Angaben an
+                                die API von OpenAI (OpenAI, L.L.C., USA).
                             </p>
                             <p>
-                                Nach eigenen Angaben nutzt TypeSafe diese Daten
-                                nicht zum Training seiner Modelle. Eine feste
-                                Speicherdauer nennt TypeSafe nicht.
+                                Um Look-Vorschläge zusammenzustellen und nach
+                                Anlass und deinem Geschmack zu ordnen, schickt
+                                er nur Text: Name, Kategorie, Farben, Wärme, Art
+                                und Formalität deiner Teile, den gewählten
+                                Anlass und die Namen deiner Sammlungen mit den
+                                darin gemerkten Looks. Fotos gehen dafür nicht
+                                mit.
+                            </p>
+                            <p>
+                                OpenAI verarbeitet die Daten in unserem Auftrag
+                                auf Grundlage seiner
+                                Auftragsverarbeitungsbedingungen mit
+                                EU-Standardvertragsklauseln. Nach eigenen
+                                Angaben nutzt OpenAI über die API übermittelte
+                                Daten nicht zum Training und speichert sie bis
+                                zu 30 Tage zur Missbrauchserkennung.
                             </p>
                         </>
                     ),
@@ -269,18 +258,18 @@ const policy: MultilingualPolicyContent = {
                     content: (
                         <>
                             <p>
-                                Du kannst in der App Credits kaufen. Die
-                                Zahlung wickelt Apple über deinen Apple-Account
-                                ab (In-App-Kauf). Dafür gilt die
+                                Du kannst in der App Credits kaufen. Die Zahlung
+                                wickelt Apple über deinen Apple-Account ab
+                                (In-App-Kauf). Dafür gilt die
                                 Datenschutzrichtlinie von Apple. Zahlungsdaten
                                 wie deine Kartennummer erhalten wir nicht.
                             </p>
                             <p>
                                 Die Käufe verwalten wir mit RevenueCat
                                 (RevenueCat, Inc., USA, gehostet bei Amazon Web
-                                Services in den USA). RevenueCat verarbeitet
-                                die Daten in unserem Auftrag auf Grundlage
-                                seiner Auftragsverarbeitungsvereinbarung mit
+                                Services in den USA). RevenueCat verarbeitet die
+                                Daten in unserem Auftrag auf Grundlage seiner
+                                Auftragsverarbeitungsvereinbarung mit
                                 EU-Standardvertragsklauseln. Die App meldet sich
                                 dort mit deiner FORM-Konto-ID an, einer
                                 zufälligen Kennung, nicht mit deiner
@@ -311,10 +300,10 @@ const policy: MultilingualPolicyContent = {
                                 Der Dienst erhält Suchanfragen nach Ortsnamen,
                                 die Koordinaten für die Vorhersage und deine
                                 IP-Adresse. Laut Open-Meteo werden die
-                                Server-Logs nach 90 Tagen gelöscht. Die Suche nach
-                                deutschen Postleitzahlen läuft auf dem Gerät.
-                                Einen manuell gewählten Ort merkt sich die App,
-                                bis du ihn änderst oder entfernst.
+                                Server-Logs nach 90 Tagen gelöscht. Die Suche
+                                nach deutschen Postleitzahlen läuft auf dem
+                                Gerät. Einen manuell gewählten Ort merkt sich
+                                die App, bis du ihn änderst oder entfernst.
                             </p>
                             <p>
                                 Wenn du den aktuellen Standort auswählst und den
@@ -363,12 +352,12 @@ const policy: MultilingualPolicyContent = {
                         <>
                             <p>
                                 Wir verarbeiten deine Daten nur, um dir FORM
-                                bereitzustellen: Bilder zu erzeugen, Looks vorzuschlagen, dein Konto
-                                und deine Credits zu führen und Käufe
-                                gutzuschreiben (Art. 6 Abs. 1 lit. b DSGVO).
-                                Die kurzzeitige Speicherung von IP-Adressen
-                                dient dem Schutz vor Missbrauch (Art. 6 Abs. 1
-                                lit. f DSGVO).
+                                bereitzustellen: Bilder zu erzeugen, Looks
+                                vorzuschlagen, dein Konto und deine Credits zu
+                                führen und Käufe gutzuschreiben (Art. 6 Abs. 1
+                                lit. b DSGVO). Die kurzzeitige Speicherung von
+                                IP-Adressen dient dem Schutz vor Missbrauch
+                                (Art. 6 Abs. 1 lit. f DSGVO).
                             </p>
                             <p>
                                 Wir nutzen keine Analyse-, Werbe- oder
@@ -393,25 +382,23 @@ const policy: MultilingualPolicyContent = {
                             <p>
                                 Der Server legt jede Nacht eine Sicherungskopie
                                 an und behält nur die drei neuesten. Gelöschte
-                                Daten können darin also noch einige Tage
-                                stehen, bis sie überschrieben werden.
+                                Daten können darin also noch einige Tage stehen,
+                                bis sie überschrieben werden.
                             </p>
                             <p>
                                 Bis Dezember 2026 hat FORM hochgeladene Fotos
                                 und erzeugte Bilder auf dem Server gespeichert.
                                 Diese älteren Dateien liegen dort noch in einem
-                                Archiv und damit auch in den
-                                Sicherungskopien, bis wir sie löschen. Die
-                                Kontolöschung in der App entfernt sie nicht
-                                automatisch. Schreib uns, dann löschen wir
-                                deine.
+                                Archiv und damit auch in den Sicherungskopien,
+                                bis wir sie löschen. Die Kontolöschung in der
+                                App entfernt sie nicht automatisch. Schreib uns,
+                                dann löschen wir deine.
                             </p>
                             <p>
-                                Kaufdaten bei Apple und RevenueCat
-                                werden durch die Kontolöschung nicht
-                                automatisch entfernt. Schreib uns eine E-Mail,
-                                wenn wir die Löschung bei RevenueCat
-                                veranlassen sollen.
+                                Kaufdaten bei Apple und RevenueCat werden durch
+                                die Kontolöschung nicht automatisch entfernt.
+                                Schreib uns eine E-Mail, wenn wir die Löschung
+                                bei RevenueCat veranlassen sollen.
                             </p>
                         </>
                     ),
@@ -423,10 +410,10 @@ const policy: MultilingualPolicyContent = {
                             Du hast das Recht auf Auskunft, Berichtigung,
                             Löschung, Einschränkung der Verarbeitung,
                             Datenübertragbarkeit und Widerspruch. Schreib dafür
-                            einfach an {mail}. Du kannst dich außerdem bei
-                            einer Datenschutzaufsichtsbehörde beschweren, zum
-                            Beispiel beim Unabhängigen Datenschutzzentrum
-                            Saarland ({supervisoryAuthority}).
+                            einfach an {mail}. Du kannst dich außerdem bei einer
+                            Datenschutzaufsichtsbehörde beschweren, zum Beispiel
+                            beim Unabhängigen Datenschutzzentrum Saarland (
+                            {supervisoryAuthority}).
                         </p>
                     ),
                 },
@@ -474,23 +461,20 @@ const policy: MultilingualPolicyContent = {
                     {
                         recipient: "Our server",
                         data: "Account (email, Apple identifier), sessions, credit history, costs as numbers. Briefly, the photos and details for a generation. IP address when you sign in.",
-                        purpose: "Run your account and credits, pass generations on to OpenAI and TypeSafe, prevent abuse",
+                        purpose:
+                            "Run your account and credits, pass generations on to OpenAI, prevent abuse",
                         location: "Germany, the operator's own server",
-                        retention: "Account, credit history and costs until you delete your account. Sessions are valid for 30 days and deleted when you sign out. Photos at most 5 minutes in memory, IP address 1 minute. Backups a few days. For older photos see “Retention and deletion”.",
+                        retention:
+                            "Account, credit history and costs until you delete your account. Sessions are valid for 30 days and deleted when you sign out. Photos at most 5 minutes in memory, IP address 1 minute. Backups a few days. For older photos see “Retention and deletion”.",
                     },
                     {
                         recipient: "OpenAI",
-                        data: "Photos of clothing, a photo of you for try-on, name, category, colors and traits of your pieces",
-                        purpose: "Detect and classify clothing, suggest looks, create catalog images, looks and try-ons",
+                        data: "Photos of clothing, a photo of you for try-on. As text: name, category, colors, warmth, kind and formality of your pieces, the chosen occasion, the names of your collections with the looks saved in them.",
+                        purpose:
+                            "Detect and classify clothing, put together look suggestions and rank them by occasion and taste, create catalog images, looks and try-ons",
                         location: "USA (OpenAI, L.L.C.)",
-                        retention: "According to OpenAI up to 30 days for abuse monitoring, no training",
-                    },
-                    {
-                        recipient: "TypeSafe",
-                        data: "Name, category, colors, warmth, kind and formality of your pieces, the chosen occasion, saved looks with the names of your collections. No photos, no email, no account ID.",
-                        purpose: "Rank look suggestions by fit, occasion and your taste",
-                        location: "USA (TypeSafe AI, Inc.)",
-                        retention: "No fixed period stated by TypeSafe. According to TypeSafe, no training.",
+                        retention:
+                            "According to OpenAI up to 30 days for abuse monitoring, no training",
                     },
                     {
                         recipient: "Apple",
@@ -502,22 +486,27 @@ const policy: MultilingualPolicyContent = {
                     {
                         recipient: "RevenueCat",
                         data: "Your FORM account ID (a random identifier), details of your purchases such as product, time, price and transaction identifier",
-                        purpose: "Manage purchases and report them to us so we can add credits",
+                        purpose:
+                            "Manage purchases and report them to us so we can add credits",
                         location: "USA (RevenueCat, Inc., Amazon Web Services)",
-                        retention: "As long as we use RevenueCat. On request we have it deleted earlier.",
+                        retention:
+                            "As long as we use RevenueCat. On request we have it deleted earlier.",
                     },
                     {
                         recipient: "Open-Meteo",
                         data: "Place searches, coordinates rounded to two decimal places, your IP address. Only if you use weather.",
                         purpose: "Place search and weather forecast for looks",
-                        location: "Switzerland (OpenMeteo GmbH), as an independent controller",
-                        retention: "According to Open-Meteo, server logs for 90 days",
+                        location:
+                            "Switzerland (OpenMeteo GmbH), as an independent controller",
+                        retention:
+                            "According to Open-Meteo, server logs for 90 days",
                     },
                     {
                         recipient: "Tailscale",
                         data: "Connection data such as your IP address, no content",
                         purpose: "Connection between the app and our server",
-                        location: "Canada, Germany, USA, United Kingdom (Tailscale Inc.)",
+                        location:
+                            "Canada, Germany, USA, United Kingdom (Tailscale Inc.)",
                         retention: "No fixed period stated by Tailscale",
                     },
                 ],
@@ -558,21 +547,19 @@ const policy: MultilingualPolicyContent = {
                         <>
                             <p>
                                 When you detect pieces, create a catalog image,
-                                or ask for look suggestions and look images,
-                                the app sends the photos and details this needs
-                                to our server. These include the photo of a
-                                piece, the name, category and colors of your
-                                pieces and, for try-on, a photo of you.
+                                or ask for look suggestions and look images, the
+                                app sends the photos and details this needs to
+                                our server. These include the photo of a piece,
+                                the name, category and colors of your pieces
+                                and, for try-on, a photo of you.
                             </p>
                             <p>
-                                The server passes this data on to OpenAI, sends
-                                only the text details to TypeSafe to rank look
-                                suggestions, and returns the result to the
-                                app. It keeps
-                                uploaded photos and results in memory only and
-                                does not store them permanently. They are gone
-                                from the server no later than five minutes
-                                after a generation finishes.
+                                The server passes this data on to OpenAI and
+                                returns the result to the app. It keeps uploaded
+                                photos and results in memory only and does not
+                                store them permanently. They are gone from the
+                                server no later than five minutes after a
+                                generation finishes.
                             </p>
                         </>
                     ),
@@ -582,25 +569,25 @@ const policy: MultilingualPolicyContent = {
                     content: (
                         <ul>
                             <li>
-                                <strong>Account:</strong> your email address
-                                and the identifier Apple sends with Sign in
-                                with Apple. We only create accounts with email
-                                and password ourselves, for example for
-                                Apple&apos;s app review. For those, only a
-                                secure hash of the password is stored.
+                                <strong>Account:</strong> your email address and
+                                the identifier Apple sends with Sign in with
+                                Apple. We only create accounts with email and
+                                password ourselves, for example for Apple&apos;s
+                                app review. For those, only a secure hash of the
+                                password is stored.
                             </li>
                             <li>
-                                <strong>Sessions:</strong> a hash of your sign-in
-                                key and its expiry date. A session is valid for
-                                30 days. It is deleted when you sign out or
-                                delete your account.
+                                <strong>Sessions:</strong> a hash of your
+                                sign-in key and its expiry date. A session is
+                                valid for 30 days. It is deleted when you sign
+                                out or delete your account.
                             </li>
                             <li>
-                                <strong>Credits:</strong> every booking with
-                                its amount, type (sign-up credits, grant, use,
-                                refund or purchase) and time. For purchases
-                                also the product bought and an identifier of
-                                the purchase event.
+                                <strong>Credits:</strong> every booking with its
+                                amount, type (sign-up credits, grant, use,
+                                refund or purchase) and time. For purchases also
+                                the product bought and an identifier of the
+                                purchase event.
                             </li>
                             <li>
                                 <strong>Costs:</strong> for each generation its
@@ -611,8 +598,7 @@ const policy: MultilingualPolicyContent = {
                             <li>
                                 <strong>Abuse protection:</strong> the IP
                                 address of sign-in attempts, kept in memory for
-                                one minute. It is never written to the
-                                database.
+                                one minute. It is never written to the database.
                             </li>
                         </ul>
                     ),
@@ -623,50 +609,41 @@ const policy: MultilingualPolicyContent = {
                         <p>
                             Our server is run by the operator in Germany. The
                             app reaches it through Tailscale (Tailscale Inc.),
-                            which processes data in Canada, Germany, the USA
-                            and the United Kingdom and relies on the EU
-                            Standard Contractual Clauses. The connection is
-                            encrypted and only
-                            decrypted on our server. Tailscale sees connection
-                            data such as your IP address but not your content.
+                            which processes data in Canada, Germany, the USA and
+                            the United Kingdom and relies on the EU Standard
+                            Contractual Clauses. The connection is encrypted and
+                            only decrypted on our server. Tailscale sees
+                            connection data such as your IP address but not your
+                            content.
                         </p>
                     ),
                 },
                 {
                     heading: "OpenAI",
                     content: (
-                        <p>
-                            To detect clothing in your photos, classify its
-                            traits, suggest looks, and create catalog images,
-                            looks and try-ons, our server sends the required
-                            photos and details to the OpenAI API (OpenAI,
-                            L.L.C., USA). OpenAI processes them on our behalf
-                            under its data processing terms, which include the
-                            EU Standard Contractual Clauses. According to
-                            OpenAI, data sent through the API is not used for
-                            training and is kept for up to 30 days for abuse
-                            monitoring.
-                        </p>
-                    ),
-                },
-                {
-                    heading: "TypeSafe",
-                    content: (
                         <>
                             <p>
-                                To rank look suggestions, our server sends text
-                                details to the TypeSafe API (TypeSafe AI, Inc.,
-                                USA): the name, category, colors, warmth, kind
-                                and formality of your pieces, the chosen
-                                occasion and, so suggestions match your taste,
-                                saved looks with the names of your collections.
-                                Photos, your email address and your account ID
-                                are never sent to TypeSafe.
+                                OpenAI is the only AI provider FORM uses. To
+                                detect and classify clothing in your photos and
+                                to create catalog images, looks and try-ons, our
+                                server sends the required photos and details to
+                                the OpenAI API (OpenAI, L.L.C., USA).
                             </p>
                             <p>
-                                According to TypeSafe, this data is not used to
-                                train its models. TypeSafe does not state a
-                                fixed retention period.
+                                To put together look suggestions and rank them
+                                by occasion and your taste, it sends text only:
+                                the name, category, colors, warmth, kind and
+                                formality of your pieces, the chosen occasion,
+                                and the names of your collections with the looks
+                                saved in them. No photos are sent for this.
+                            </p>
+                            <p>
+                                OpenAI processes the data on our behalf under
+                                its data processing terms, which include the EU
+                                Standard Contractual Clauses. According to
+                                OpenAI, data sent through the API is not used
+                                for training and is kept for up to 30 days for
+                                abuse monitoring.
                             </p>
                         </>
                     ),
@@ -677,23 +654,23 @@ const policy: MultilingualPolicyContent = {
                         <>
                             <p>
                                 You can buy credits in the app. Apple handles
-                                the payment through your Apple Account
-                                (In-App Purchase), under Apple&apos;s privacy
-                                policy. We never receive payment details such
-                                as your card number.
+                                the payment through your Apple Account (In-App
+                                Purchase), under Apple&apos;s privacy policy. We
+                                never receive payment details such as your card
+                                number.
                             </p>
                             <p>
-                                We manage purchases with RevenueCat
-                                (RevenueCat, Inc., USA, hosted on Amazon Web
-                                Services in the USA). RevenueCat processes the
-                                data on our behalf under its data processing
-                                agreement, which includes the EU Standard
-                                Contractual Clauses. The app signs in there
-                                with your FORM account ID, a random identifier,
-                                not your email address. RevenueCat receives the
-                                details of your purchases from the app and the
-                                App Store, such as product, time, price and
-                                transaction identifier.
+                                We manage purchases with RevenueCat (RevenueCat,
+                                Inc., USA, hosted on Amazon Web Services in the
+                                USA). RevenueCat processes the data on our
+                                behalf under its data processing agreement,
+                                which includes the EU Standard Contractual
+                                Clauses. The app signs in there with your FORM
+                                account ID, a random identifier, not your email
+                                address. RevenueCat receives the details of your
+                                purchases from the app and the App Store, such
+                                as product, time, price and transaction
+                                identifier.
                             </p>
                             <p>
                                 After a purchase, RevenueCat reports it to our
@@ -712,23 +689,23 @@ const policy: MultilingualPolicyContent = {
                             <p>
                                 Weather is optional. For place searches and
                                 forecasts the app connects directly to{" "}
-                                {openMeteo} (OpenMeteo GmbH, Switzerland),
-                                which processes the data as an independent
-                                controller. The service receives place name
-                                searches, forecast coordinates and your IP
-                                address. According to Open-Meteo, its server
-                                logs are deleted after 90 days. German postcode searches run on the
-                                device. The app remembers a manually chosen
-                                place until you change or remove it.
+                                {openMeteo} (OpenMeteo GmbH, Switzerland), which
+                                processes the data as an independent controller.
+                                The service receives place name searches,
+                                forecast coordinates and your IP address.
+                                According to Open-Meteo, its server logs are
+                                deleted after 90 days. German postcode searches
+                                run on the device. The app remembers a manually
+                                chosen place until you change or remove it.
                             </p>
                             <p>
                                 If you select your current location and grant
                                 permission, FORM checks your approximate
                                 location once for this look and rounds the
-                                coordinates to two decimal places before
-                                sending them. FORM does not retain your device
-                                location. You can create looks without weather
-                                at any time.
+                                coordinates to two decimal places before sending
+                                them. FORM does not retain your device location.
+                                You can create looks without weather at any
+                                time.
                             </p>
                         </>
                     ),
@@ -768,10 +745,11 @@ const policy: MultilingualPolicyContent = {
                         <>
                             <p>
                                 We process your data only to provide FORM: to
-                                create images, suggest looks, run your account and credits,
-                                and add purchased credits (Art. 6(1)(b) GDPR).
-                                Briefly keeping IP addresses protects the
-                                service against abuse (Art. 6(1)(f) GDPR).
+                                create images, suggest looks, run your account
+                                and credits, and add purchased credits (Art.
+                                6(1)(b) GDPR). Briefly keeping IP addresses
+                                protects the service against abuse (Art. 6(1)(f)
+                                GDPR).
                             </p>
                             <p>
                                 We use no analytics, advertising or tracking
@@ -786,33 +764,32 @@ const policy: MultilingualPolicyContent = {
                         <>
                             <p>
                                 Data on the server is kept while you use your
-                                account. You can delete your account at any
-                                time in the app under Settings. This removes
-                                your account, sessions, credit history and
-                                cost records from the server, and the app
-                                deletes your wardrobe on this device.
+                                account. You can delete your account at any time
+                                in the app under Settings. This removes your
+                                account, sessions, credit history and cost
+                                records from the server, and the app deletes
+                                your wardrobe on this device.
                             </p>
                             <p>
-                                The server makes a backup every night and
-                                keeps only the newest three. Deleted data can
-                                therefore remain in them for a few days until
-                                it is overwritten.
+                                The server makes a backup every night and keeps
+                                only the newest three. Deleted data can
+                                therefore remain in them for a few days until it
+                                is overwritten.
                             </p>
                             <p>
-                                Until December 2026, FORM stored uploaded
-                                photos and generated images on the server.
-                                These older files are still kept there in an
-                                archive, and so in the backups, until we
-                                delete them. Deleting your account in the app
-                                does not remove them automatically. Email us
-                                and we will delete yours.
+                                Until December 2026, FORM stored uploaded photos
+                                and generated images on the server. These older
+                                files are still kept there in an archive, and so
+                                in the backups, until we delete them. Deleting
+                                your account in the app does not remove them
+                                automatically. Email us and we will delete
+                                yours.
                             </p>
                             <p>
-                                Purchase records at Apple
-                                and RevenueCat are not removed automatically
-                                when you delete your account. Email us if you
-                                want us to request their deletion at
-                                RevenueCat.
+                                Purchase records at Apple and RevenueCat are not
+                                removed automatically when you delete your
+                                account. Email us if you want us to request
+                                their deletion at RevenueCat.
                             </p>
                         </>
                     ),
@@ -822,12 +799,11 @@ const policy: MultilingualPolicyContent = {
                     content: (
                         <p>
                             You have the right to access, rectification,
-                            erasure, restriction of processing, data
-                            portability and objection. Just write to {mail}.
-                            You can also lodge a complaint with a data
-                            protection authority, for example the Unabhängiges
-                            Datenschutzzentrum Saarland
-                            ({supervisoryAuthority}).
+                            erasure, restriction of processing, data portability
+                            and objection. Just write to {mail}. You can also
+                            lodge a complaint with a data protection authority,
+                            for example the Unabhängiges Datenschutzzentrum
+                            Saarland ({supervisoryAuthority}).
                         </p>
                     ),
                 },

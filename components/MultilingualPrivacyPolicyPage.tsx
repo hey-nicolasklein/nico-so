@@ -87,11 +87,16 @@ export default function MultilingualPrivacyPolicyPage({
                     >
                         <section className={styles.intro}>
                             <p className={styles.kicker}>
-                                <span className={styles.dot} aria-hidden="true" />
+                                <span
+                                    className={styles.dot}
+                                    aria-hidden="true"
+                                />
                                 {version.kicker}
                             </p>
                             <h1>{policy.appName}</h1>
-                            <p className={styles.subtitle}>{version.subtitle}</p>
+                            <p className={styles.subtitle}>
+                                {version.subtitle}
+                            </p>
                             <p className={styles.summary}>{version.summary}</p>
 
                             <dl className={styles.meta}>
@@ -117,7 +122,10 @@ export default function MultilingualPrivacyPolicyPage({
                                         <tr>
                                             {overviewColumns.map((column) => (
                                                 <th key={column} scope="col">
-                                                    {version.overview!.columns[column]}
+                                                    {
+                                                        version.overview!
+                                                            .columns[column]
+                                                    }
                                                 </th>
                                             ))}
                                         </tr>
@@ -125,22 +133,30 @@ export default function MultilingualPrivacyPolicyPage({
                                     <tbody>
                                         {version.overview.rows.map((row) => (
                                             <tr key={row.recipient}>
-                                                {overviewColumns.map((column) =>
-                                                    column === "recipient" ? (
-                                                        <th key={column} scope="row">
-                                                            {row.recipient}
-                                                        </th>
-                                                    ) : (
-                                                        <td
-                                                            key={column}
-                                                            data-label={
-                                                                version.overview!
-                                                                    .columns[column]
-                                                            }
-                                                        >
-                                                            {row[column]}
-                                                        </td>
-                                                    ),
+                                                {overviewColumns.map(
+                                                    (column) =>
+                                                        column ===
+                                                        "recipient" ? (
+                                                            <th
+                                                                key={column}
+                                                                scope="row"
+                                                            >
+                                                                {row.recipient}
+                                                            </th>
+                                                        ) : (
+                                                            <td
+                                                                key={column}
+                                                                data-label={
+                                                                    version
+                                                                        .overview!
+                                                                        .columns[
+                                                                        column
+                                                                    ]
+                                                                }
+                                                            >
+                                                                {row[column]}
+                                                            </td>
+                                                        ),
                                                 )}
                                             </tr>
                                         ))}
@@ -157,24 +173,36 @@ export default function MultilingualPrivacyPolicyPage({
                                 <h2>{section.heading}</h2>
                                 {section.permissions ? (
                                     <ul className={styles.permissions}>
-                                        {section.permissions.map((permission) => (
-                                            <li
-                                                key={permission.name}
-                                                className={styles.permission}
-                                            >
-                                                <div
+                                        {section.permissions.map(
+                                            (permission) => (
+                                                <li
+                                                    key={permission.name}
                                                     className={
-                                                        styles.permissionHeader
+                                                        styles.permission
                                                     }
                                                 >
-                                                    <h3>{permission.name}</h3>
-                                                    <span className={styles.badge}>
-                                                        {permission.scope}
-                                                    </span>
-                                                </div>
-                                                <p>{permission.description}</p>
-                                            </li>
-                                        ))}
+                                                    <div
+                                                        className={
+                                                            styles.permissionHeader
+                                                        }
+                                                    >
+                                                        <h3>
+                                                            {permission.name}
+                                                        </h3>
+                                                        <span
+                                                            className={
+                                                                styles.badge
+                                                            }
+                                                        >
+                                                            {permission.scope}
+                                                        </span>
+                                                    </div>
+                                                    <p>
+                                                        {permission.description}
+                                                    </p>
+                                                </li>
+                                            ),
+                                        )}
                                     </ul>
                                 ) : (
                                     <div className={styles.body}>

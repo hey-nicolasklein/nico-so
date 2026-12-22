@@ -8,7 +8,11 @@ export function PolicyHeader({ contactEmail }: { contactEmail: string }) {
     return (
         <div className="wrap">
             <header className="flex items-center justify-between">
-                <Link className="logo" href="/" aria-label="Nicolas Klein, home">
+                <Link
+                    className="logo"
+                    href="/"
+                    aria-label="Nicolas Klein, home"
+                >
                     nk<span>.</span>
                 </Link>
                 <nav className="flex items-center">
