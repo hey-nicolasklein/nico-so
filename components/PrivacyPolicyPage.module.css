@@ -215,6 +215,85 @@
     border-top: 6px solid var(--ink);
 }
 
+.overview {
+    border-top: 1px solid var(--line);
+    padding: clamp(40px, 5vw, 76px) 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.recipients {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+}
+
+.recipients th,
+.recipients td {
+    text-align: left;
+    vertical-align: top;
+    padding: 16px 20px 16px 0;
+    border-top: 1px solid var(--line);
+}
+
+.recipients thead th {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #65635c;
+    border-top: 0;
+    padding-top: 0;
+}
+
+.recipients tbody th {
+    font-size: 17px;
+    font-weight: 660;
+    width: 16%;
+}
+
+@media (max-width: 960px) {
+    .recipients thead {
+        display: none;
+    }
+
+    .recipients tr,
+    .recipients tbody th,
+    .recipients td {
+        display: block;
+        width: auto;
+    }
+
+    .recipients tr {
+        border-top: 1px solid var(--line);
+        padding: 18px 0;
+    }
+
+    .recipients tbody th,
+    .recipients td {
+        border-top: 0;
+        padding: 4px 0;
+    }
+
+    .recipients tbody th {
+        font-size: 20px;
+        padding-bottom: 8px;
+    }
+
+    .recipients td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        color: #65635c;
+    }
+}
+
 .body ul {
     display: flex;
     flex-direction: column;

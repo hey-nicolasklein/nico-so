@@ -10,6 +10,30 @@ export interface PolicySection {
     permissions?: PermissionItem[];
 }
 
+// One row per recipient of personal data: who gets what, why, where, how long.
+export interface RecipientRow {
+    recipient: string;
+    data: string;
+    purpose: string;
+    location: string;
+    retention: string;
+}
+
+export interface RecipientOverview {
+    heading: string;
+    intro?: ReactNode;
+    columns: Record<keyof RecipientRow, string>;
+    rows: RecipientRow[];
+}
+
+const overviewColumns: (keyof RecipientRow)[] = [
+    "recipient",
+    "data",
+    "purpose",
+    "location",
+    "retention",
+];
+
 // One full translation of a policy. All versions share one URL, so the app
 // and App Store Connect can link a single address; `lang` is also the anchor.
 export interface PolicyVersion {
@@ -19,6 +43,8 @@ export interface PolicyVersion {
     subtitle: string;
     summary: string;
     meta: { term: string; value: string }[];
+    // Shown full width between the intro and the sections.
+    overview?: RecipientOverview;
     sections: PolicySection[];
 }
 
@@ -77,6 +103,51 @@ export default function MultilingualPrivacyPolicyPage({
                                 ))}
                             </dl>
                         </section>
+
+                        {version.overview && (
+                            <section className={styles.overview}>
+                                <h2>{version.overview.heading}</h2>
+                                {version.overview.intro && (
+                                    <div className={styles.body}>
+                                        {version.overview.intro}
+                                    </div>
+                                )}
+                                <table className={styles.recipients}>
+                                    <thead>
+                                        <tr>
+                                            {overviewColumns.map((column) => (
+                                                <th key={column} scope="col">
+                                                    {version.overview!.columns[column]}
+                                                </th>
+                                            ))}
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {version.overview.rows.map((row) => (
+                                            <tr key={row.recipient}>
+                                                {overviewColumns.map((column) =>
+                                                    column === "recipient" ? (
+                                                        <th key={column} scope="row">
+                                                            {row.recipient}
+                                                        </th>
+                                                    ) : (
+                                                        <td
+                                                            key={column}
+                                                            data-label={
+                                                                version.overview!
+                                                                    .columns[column]
+                                                            }
+                                                        >
+                                                            {row[column]}
+                                                        </td>
+                                                    ),
+                                                )}
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </section>
+                        )}
 
                         {version.sections.map((section) => (
                             <section
