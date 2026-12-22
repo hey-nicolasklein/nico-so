@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { FiArrowLeft, FiArrowUpRight } from "react-icons/fi";
+import { PolicyFooter, PolicyHeader } from "./PolicyChrome";
 import styles from "./PrivacyPolicyPage.module.css";
 
 export interface PermissionItem {
@@ -31,32 +30,7 @@ export default function PrivacyPolicyPage({
 }) {
     return (
         <div className={styles.page}>
-            <div className="wrap">
-                <header className="flex items-center justify-between">
-                    <Link
-                        className="logo"
-                        href="/"
-                        aria-label="Nicolas Klein, home"
-                    >
-                        nk<span>.</span>
-                    </Link>
-                    <nav className="flex items-center">
-                        <Link
-                            className="inline-flex items-center gap-2"
-                            href="/"
-                        >
-                            <FiArrowLeft />
-                            nico.so
-                        </Link>
-                        <a
-                            className="hello flex items-center gap-2"
-                            href={`mailto:${policy.contactEmail}`}
-                        >
-                            Contact <FiArrowUpRight />
-                        </a>
-                    </nav>
-                </header>
-            </div>
+            <PolicyHeader contactEmail={policy.contactEmail} />
 
             <main className="wrap">
                 <section className={styles.intro}>
@@ -168,19 +142,11 @@ export default function PrivacyPolicyPage({
                 </section>
             </main>
 
-            <footer className={styles.footer}>
-                <div className={`wrap ${styles.footerInner}`}>
-                    <p>
-                        {policy.appName} &middot; {policy.developerName}
-                    </p>
-                    <div className={styles.footerLinks}>
-                        <a href={`mailto:${policy.contactEmail}`}>
-                            {policy.contactEmail}
-                        </a>
-                        <Link href="/">nico.so</Link>
-                    </div>
-                </div>
-            </footer>
+            <PolicyFooter
+                appName={policy.appName}
+                developerName={policy.developerName}
+                contactEmail={policy.contactEmail}
+            />
         </div>
     );
 }
