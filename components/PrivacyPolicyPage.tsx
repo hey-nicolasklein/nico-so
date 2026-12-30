@@ -21,6 +21,10 @@ export interface PrivacyPolicyContent {
     deletionParagraphs: string[];
     contactEmail: string;
     developerName: string;
+    /** Overrides for apps that work with an account or a server. */
+    privacyLabel?: { term: string; value: string };
+    noCollectionTitle?: string;
+    processingTitle?: string;
 }
 
 export default function PrivacyPolicyPage({
@@ -44,8 +48,14 @@ export default function PrivacyPolicyPage({
 
                     <dl className={styles.meta}>
                         <div>
-                            <dt>App Store Privacy</dt>
-                            <dd>Data Not Collected</dd>
+                            <dt>
+                                {policy.privacyLabel?.term ??
+                                    "App Store Privacy"}
+                            </dt>
+                            <dd>
+                                {policy.privacyLabel?.value ??
+                                    "Data Not Collected"}
+                            </dd>
                         </div>
                         <div>
                             <dt>Bundle Identifier</dt>
@@ -63,7 +73,7 @@ export default function PrivacyPolicyPage({
                 </section>
 
                 <section className={styles.section}>
-                    <h2>Data not collected</h2>
+                    <h2>{policy.noCollectionTitle ?? "Data not collected"}</h2>
                     <div className={styles.body}>
                         <p>{policy.noCollectionIntro}</p>
                         <ul className={styles.highlights}>
@@ -75,7 +85,7 @@ export default function PrivacyPolicyPage({
                 </section>
 
                 <section className={styles.section}>
-                    <h2>On-device processing</h2>
+                    <h2>{policy.processingTitle ?? "On-device processing"}</h2>
                     <div className={styles.body}>
                         {policy.onDeviceParagraphs.map((paragraph) => (
                             <p key={paragraph}>{paragraph}</p>
